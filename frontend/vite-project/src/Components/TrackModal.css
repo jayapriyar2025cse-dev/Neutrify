@@ -1,0 +1,223 @@
+.track-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(8, 10, 8, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.track-modal-card {
+  width: 100%;
+  max-width: 510px;
+  background: var(--glass-surface-elevated);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(183, 217, 108, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  box-shadow:
+    var(--glass-highlight),
+    0 28px 64px rgba(0, 0, 0, 0.7),
+    0 0 36px rgba(183, 217, 108, 0.08);
+}
+
+.track-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.track-modal-title {
+  font-size: 1.38rem;
+  margin: 0.65rem 0 0.25rem;
+}
+
+.track-modal-subtitle {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.track-modal-close {
+  background: var(--glass-surface-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.track-modal-close:hover {
+  color: var(--text-main);
+  border-color: var(--glass-border-hover);
+}
+
+.track-modal-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.87rem;
+  margin-bottom: 1rem;
+}
+
+.track-modal-alert svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.track-modal-error {
+  background-color: var(--danger-bg);
+  border: 1px solid rgba(224, 122, 122, 0.35);
+  color: #f3b2b2;
+}
+
+.track-modal-success {
+  background-color: rgba(183, 217, 108, 0.12);
+  border: 1px solid rgba(183, 217, 108, 0.35);
+  color: var(--accent-primary);
+}
+
+.track-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.track-modal-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.track-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.track-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.track-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.track-input-icon {
+  position: absolute;
+  left: 0.82rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.track-input {
+  width: 100%;
+  background: var(--glass-surface-inset);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  padding: 0.7rem 0.85rem 0.7rem 2.4rem;
+  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.track-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background-color: rgba(24, 30, 25, 0.8);
+  box-shadow: 0 0 0 3px rgba(183, 217, 108, 0.14);
+}
+
+.track-helper {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.track-preview-box {
+  background: var(--glass-surface-inset);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  box-shadow: inset 0 1px 0 rgba(243, 243, 236, 0.05);
+}
+
+.track-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.track-preview-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.track-preview-kcal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-secondary);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.track-preview-macros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.track-preview-macros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.track-preview-label {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.track-preview-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.track-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 560px) {
+  .track-modal-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .track-preview-macros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
