@@ -16,6 +16,7 @@ const app = express()
 // CORS
 const allowedOrigins = [
     process.env.FRONTEND_URL,
+    'https://neutrify-1.onrender.com',
     'http://localhost:5173',
     'http://localhost:4173',
 ].filter(Boolean);
