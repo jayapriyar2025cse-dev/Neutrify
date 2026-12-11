@@ -1,6 +1,9 @@
+
 const express = require('express')
 const helmet = require('helmet')
 const cors = require('cors')
+const path = require('path')
+const fs = require('fs')
 
 //getting routes config
 const userRoutes = require('./routes/userRoutes')
@@ -10,8 +13,7 @@ const trackRoutes = require('./routes/trackRoutes')
 // creating a server
 const app = express()
 
-// CORS — allow deployed frontend URL (set FRONTEND_URL in Render env vars)
-// Falls back to localhost for local development
+// CORS
 const allowedOrigins = [
     process.env.FRONTEND_URL,
     'http://localhost:5173',
@@ -20,7 +22,6 @@ const allowedOrigins = [
 
 app.use(cors({
     origin: function (origin, callback) {
-        // allow requests with no origin (mobile apps, curl, Postman)
         if (!origin) return callback(null, true);
         if (allowedOrigins.includes(origin)) {
             return callback(null, true);
@@ -32,11 +33,34 @@ app.use(cors({
 
 //applying middlewares and security to all routes
 app.use(express.json())
-app.use(helmet())
+app.use(helmet({
+    contentSecurityPolicy: false
+}))
 
 //routes
 app.use("/api/users", userRoutes)
 app.use("/api/foods", foodRoutes)
 app.use("/api/track", trackRoutes)
+
+//serving frontend
+const frontendPath = path.join(__dirname, 'frontend/vite-project/dist')
+
+console.log("Frontend path:", frontendPath)
+console.log(
+    "Index file exists:",
+    fs.existsSync(path.join(frontendPath, 'index.html'))
+)
+
+app.use(express.static(frontendPath))
+
+//frontend fallback - Express 5
+app.get('/{*splat}', (req, res, next) => {
+    res.sendFile(
+        path.join(frontendPath, 'index.html'),
+        (err) => {
+            if (err) next(err)
+        }
+    )
+})
 
 module.exports = app;
